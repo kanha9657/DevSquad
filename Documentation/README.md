@@ -60,3 +60,16 @@
     ├── Requirements.txt
     └── Environment_Configuration.md
 6. Setup & RunSee 06_Setup_Instructions/Installation_Guide.md and 06_Setup_Instructions/Environment_Configuration.md.7. Known Limitations & External CredentialsAPI Rate Limits: Bulk ChromaDB ingestion can hit free-tier 429 RESOURCE_EXHAUSTED limits on Gemini embeddings/Groq LLMs; startup ingestion is gated via RUN_INGEST_ON_STARTUP.External Services: Requires valid credentials for MongoDB, Cloudinary, Groq, Google Gemini, and Langfuse.Testing: Automated validation cases are in ai-service/tests/validation_cases.py, test_chroma.py, test_department_agent.py, and backend/docs/Sahayak-AI.postman_collection.json.
+
+## Observability & Tracing (Langfuse)
+
+We use **Langfuse** to monitor LLM calls, trace execution workflows, and track latency/token usage across the application.
+
+- **Live Traces Dashboard:** [View Langfuse Traces](https://us.cloud.langfuse.com/project/cmy7jvaol00btad0env17ea87/traces)
+
+### What to Check
+- End-to-end execution traces for key user requests
+- Prompt/response logs and intermediate steps
+- Latency and token usage metrics
+
+> **Note:** If you are running the project locally, configure your own Langfuse credentials (`LANGFUSE_HOST`, `LANGFUSE_PUBLIC_KEY`, and `LANGFUSE_SECRET_KEY`) as documented in `06_Setup_Instructions/Environment_Configuration.md`.
