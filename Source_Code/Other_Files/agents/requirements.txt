@@ -1,0 +1,17 @@
+agno
+groq
+pydantic>=2
+python-dotenv
+fastapi
+uvicorn
+requests
+
+google-genai
+chromadb
+
+langfuse>=3
+python-multipart
+pandas
+opencv-python-headless
+numpy
+Pillow

@@ -1,0 +1,16 @@
+
+fastapi
+uvicorn[standard]
+agno
+groq
+google-genai
+chromadb
+pydantic
+python-dotenv
+httpx
+python-multipart
+langfuse
+opencv-python-headless
+numpy
+Pillow
+pandas

@@ -1,0 +1,133 @@
+================================================================================
+
+GROQ MODEL SELECTION GUIDE - AGENTIC AI GRIEVANCE REDRESSAL SYSTEM
+
+================================================================================
+
+
+
+1. qwen/qwen3.8-27b (Context: 131,072)
+
+   Best Work:
+
+   - Complaint Classification & RAG Routing (/analyze)
+
+   - Officer Assistant Report & SLA Summaries (/officer/report)
+
+   - Multilingual grievance understanding (English, Hindi, Marathi)
+
+   - Strict JSON output and clean Markdown table generation
+
+
+
+2. openai/gpt-oss-120b (Context: 131,072)
+
+   Best Work:
+
+   - Heavy reasoning and complex multi-department classification
+
+   - Fallback model for /analyze on nuanced or sensitive complaints
+
+   - High-accuracy policy interpretation over retrieved RAG chunks
+
+
+
+3. openai/gpt-oss-20b (Context: 131,072)
+
+   Best Work:
+
+   - Duplicate Complaint & Incident Clustering (/duplicate-check)
+
+   - Interactive Citizen Chat & follow-up clarification (SubmitChat.jsx)
+
+   - Fast, low-latency tasks that save larger-model token quota
+
+
+
+4. openai/gpt-oss-safeguard-20b (Context: 131,072)
+
+   Best Work:
+
+   - Content moderation and sensitivity pre-checks
+
+   - Flagging abusive, harmful, or harassment-related complaints
+
+
+
+5. meta-llama/llama-prompt-guard-2-86m (Context: 512)
+
+   Best Work:
+
+   - Prompt-injection and jailbreak detection on incoming citizen text
+
+   - High-accuracy lightweight security middleware before main LLM calls
+
+
+
+6. meta-llama/llama-prompt-guard-2-22m (Context: 512)
+
+   Best Work:
+
+   - Ultra-fast prompt-injection screening with minimal latency
+
+
+
+7. whisper-large-v3-turbo (Context: 448)
+
+   Best Work:
+
+   - Fast voice-to-text transcription for audio grievances (English/Hindi/Marathi)
+
+
+
+8. whisper-large-v3 (Context: 448)
+
+   Best Work:
+
+   - Higher-accuracy voice-to-text transcription when speed is less critical
+
+
+
+9. allam-2-7b (Context: 4,096)
+
+   Best Work:
+
+   - Arabic/English regional language tasks (skip for this project)
+
+
+
+10. canopylabs/orpheus-v1-english (Context: 4,000)
+
+    Best Work:
+
+    - English Text-to-Speech (TTS) audio generation (skip unless adding voice output)
+
+
+
+11. canopylabs/orpheus-arabic-saudi (Context: 4,000)
+
+    Best Work:
+
+    - Arabic Text-to-Speech (TTS) audio generation (skip for this project)
+
+
+
+================================================================================
+
+RECOMMENDED PIPELINE SPLIT (AVOIDS PER-MODEL RATE LIMITS)
+
+================================================================================
+
+- /analyze         -> qwen/qwen3.8-27b
+
+- /officer/report  -> openai/gpt-oss-20b (or qwen/qwen3.8-27b with compact payload)
+
+- /duplicate-check -> openai/gpt-oss-20b
+
+- Citizen Chat     -> openai/gpt-oss-20b
+
+- Voice Input      -> whisper-large-v3-turbo
+
+- Security Guard   -> meta-llama/llama-prompt-guard-2-86m
+
+================================================================================
